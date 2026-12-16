@@ -1,0 +1,7 @@
+# Optional. Copy to .dev.vars for local testing with a development X app.
+# Callback URL is http://127.0.0.1:8787/auth/callback
+X_CLIENT_ID=""
+X_CLIENT_SECRET=""
+
+# Optional. Generate a local signing key with openssl rand -hex 32
+CARD_KEY=""
