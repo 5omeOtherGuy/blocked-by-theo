@@ -1,5 +1,5 @@
 import { cardPath, cardResponse } from './cards.mjs';
-import { isHandle } from '../public/wall.js';
+import { isHandle, portraitURL } from '../public/wall.js';
 import { identity, checkTimeline } from './x.mjs';
 import { page } from './page.mjs';
 import { diagnosticPage } from './diagnostic.mjs';
@@ -327,7 +327,7 @@ async function route(request, env, ctx) {
     ).first();
     const blocked = user.blocked === 1 ? true : user.blocked === 0 ? false : null;
     const card = await cardPath(env.CARD_KEY, user.handle, blocked);
-    return json({ handle: user.handle, blocked, onWall: entry, card });
+    return json({ handle: user.handle, blocked, onWall: entry, card, avatar: portraitURL(user.avatar) });
   }
   if (post && pathname === '/api/wall') {
     if (!user) return fail('Sign in again to change your listing.', 401);

@@ -1,4 +1,5 @@
 import { sharingLinks, launch } from './share.js';
+import { drawBadge } from './badge.js?v=bricks1';
 import { ago, wallRow, wallQuery, wallSummary } from './wall.js?v=bricks1';
 const $ = id => document.getElementById(id);
 const notice = msg => {
@@ -274,9 +275,45 @@ const verdicts = {
   free: ['not blocked.<br><span>yet.</span>', 'theo hasn’t noticed you'],
   unknown: ['couldn’t tell.', 'X didn’t give a clear answer · sign out and back in to retry'],
 };
+// ---- profile picture with the badge ------------------------------------------
+function photo(src) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => resolve(img);
+    img.onerror = reject;
+    img.src = src;
+  });
+}
+let badgeFor, badgeURL;
+async function profileBadge(who, avatar) {
+  const key = who + ' ' + avatar;
+  if (badgeFor === key) return;
+  badgeFor = key;
+  $('pfp').hidden = true;
+  try {
+    const [image] = await Promise.all([
+      avatar ? photo(avatar) : null,
+      document.fonts?.load('800 64px Archivo'),
+    ]);
+    if (badgeFor !== key) return;
+    const canvas = drawBadge($('pfp-art'), image);
+    const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+    if (!blob || badgeFor !== key) return;
+    if (badgeURL) URL.revokeObjectURL(badgeURL);
+    badgeURL = URL.createObjectURL(blob);
+    $('pfp-save').href = badgeURL;
+    $('pfp-save').download = who.slice(1) + '-blocked-by-theo.png';
+    $('pfp').hidden = false;
+  } catch {
+    // The download stays hidden if the photo fails to load or the browser won't let the page read it.
+  }
+}
+
 let shown;
 // Replaces the intro with the result for `who`. kind: blocked | free | unknown.
-function showResult(kind, who, path) {
+// `avatar` is the signed-in account's photo. Without one, the badge uses a silhouette.
+function showResult(kind, who, path, avatar) {
   $('intro').hidden = true;
   $('result').hidden = false;
   $('result').className = kind;
@@ -303,6 +340,11 @@ function showResult(kind, who, path) {
     };
     $('quote-help').hidden = true;
   }
+  if (kind === 'blocked') profileBadge(who, avatar);
+  else {
+    badgeFor = null;
+    $('pfp').hidden = true;
+  }
   if (kind === 'blocked' && shown !== kind) confetti();
   shown = kind;
 }
@@ -325,7 +367,7 @@ async function update(action) {
     filterWall();
     if (handle) {
       const kind = me.blocked === true ? 'blocked' : me.blocked === false ? 'free' : 'unknown';
-      showResult(kind, '@' + handle, me.card);
+      showResult(kind, '@' + handle, me.card, me.avatar);
       const blocked = kind === 'blocked';
       $('remove').hidden = !me.onWall;
       $('add').hidden = !blocked || !!me.onWall;

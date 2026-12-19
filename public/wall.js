@@ -17,6 +17,11 @@ export function avatarURL(value) {
   return value.replace(/_normal\./, '_bigger.');
 }
 
+// The badge download uses the largest square X serves for a profile picture.
+export function portraitURL(value) {
+  return avatarURL(value)?.replace(/_bigger\./, '_400x400.') ?? null;
+}
+
 export function ago(t) {
   const s = Math.max(1, (Date.now() - t) / 1000);
   for (const [n, u] of [

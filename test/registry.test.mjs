@@ -544,6 +544,9 @@ test('wall avatars use the sign-in lookup and survive removal and rejoining', as
   const sid = await connect('Alice', '123', 0, null, null, photo);
   const [member] = await list();
   assert.equal(member.avatar, expected);
+  assert.equal((await me(request, sid)).avatar, photo.replace('_normal', '_400x400'));
+  const unblocked = await connect('Bea', '456', 3, null, null, photo);
+  assert.equal((await me(request, unblocked)).avatar, null);
   assert.deepEqual(Object.keys(member).sort(), ['added', 'avatar', 'handle']);
   const home = await request('/');
   assert.match(home.headers.get('content-security-policy'), /img-src 'self' https:\/\/pbs.twimg.com;/);

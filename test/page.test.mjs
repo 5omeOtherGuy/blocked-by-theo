@@ -31,6 +31,12 @@ test('the empty slot offers sign-in and stays out of the member list', () => {
   assert.equal(page(origin, false, entries).match(/<button disabled>/g).length, 2);
 });
 
+test('the profile picture download waits for a blocked result', () => {
+  const home = page(origin, true, entries);
+  assert.match(home, /<div id="pfp" hidden>\s*<canvas id="pfp-art" width="800" height="800"/);
+  assert.match(home, /<a id="pfp-save" download>/);
+});
+
 test('the wall summary shows at most five valid members, newest first', () => {
   assert.equal(wallSummary([]), '');
   const many = Array.from({ length: 7 }, (_, i) => ({ handle: 'member' + i, added: now - i }));
