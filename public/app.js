@@ -1,5 +1,5 @@
 import { sharingLinks, launch } from './share.js';
-import { drawBadge } from './badge.js?v=bricks1';
+import { drawBadge, drawBanner } from './badge.js?v=bricks1';
 import { ago, wallRow, wallQuery, wallSummary } from './wall.js?v=bricks1';
 const $ = id => document.getElementById(id);
 const notice = msg => {
@@ -285,35 +285,47 @@ function photo(src) {
     img.src = src;
   });
 }
-let badgeFor, badgeURL;
-async function profileBadge(who, avatar) {
-  const key = who + ' ' + avatar;
-  if (badgeFor === key) return;
-  badgeFor = key;
-  $('pfp').hidden = true;
+const settle = promise => Promise.resolve(promise).catch(() => undefined);
+let kitFor;
+const downloads = [];
+async function offer(link, canvas, name) {
+  const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+  if (!blob) throw Error('Export failed');
+  const url = URL.createObjectURL(blob);
+  downloads.push(url);
+  link.href = url;
+  link.download = name;
+}
+// Draws both pictures. Without a photo the profile picture uses a silhouette and the banner a wall.
+async function profileKit(who, avatar, banner) {
+  const key = [who, avatar, banner].join(' ');
+  if (kitFor === key) return;
+  kitFor = key;
+  $('kit').hidden = true;
+  downloads.splice(0).forEach(url => URL.revokeObjectURL(url));
+  const [face, header] = await Promise.all([
+    avatar ? settle(photo(avatar)) : null,
+    banner ? settle(photo(banner)) : null,
+    settle(document.fonts?.load('800 64px Archivo')),
+  ]);
+  if (kitFor !== key) return;
+  const name = who.slice(1) + '-blocked-by-theo';
   try {
-    const [image] = await Promise.all([
-      avatar ? photo(avatar) : null,
-      document.fonts?.load('800 64px Archivo'),
-    ]);
-    if (badgeFor !== key) return;
-    const canvas = drawBadge($('pfp-art'), image);
-    const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
-    if (!blob || badgeFor !== key) return;
-    if (badgeURL) URL.revokeObjectURL(badgeURL);
-    badgeURL = URL.createObjectURL(blob);
-    $('pfp-save').href = badgeURL;
-    $('pfp-save').download = who.slice(1) + '-blocked-by-theo.png';
-    $('pfp').hidden = false;
+    await offer($('banner-save'), drawBanner($('banner-art'), header || null), name + '-banner.png');
+    // A profile photo that fails to load leaves its download out rather than offering a stranger's silhouette.
+    const pictured = face !== undefined;
+    if (pictured) await offer($('pfp-save'), drawBadge($('pfp-art'), face), name + '.png');
+    $('pfp-art').hidden = $('pfp-save').hidden = !pictured;
+    if (kitFor === key) $('kit').hidden = false;
   } catch {
-    // The download stays hidden if the photo fails to load or the browser won't let the page read it.
+    // The kit stays hidden if the browser can't export the canvas.
   }
 }
 
 let shown;
 // Replaces the intro with the result for `who`. kind: blocked | free | unknown.
-// `avatar` is the signed-in account's photo. Without one, the badge uses a silhouette.
-function showResult(kind, who, path, avatar) {
+// `avatar` and `banner` are the signed-in account's photos, used for the downloads.
+function showResult(kind, who, path, avatar, banner) {
   $('intro').hidden = true;
   $('result').hidden = false;
   $('result').className = kind;
@@ -340,10 +352,10 @@ function showResult(kind, who, path, avatar) {
     };
     $('quote-help').hidden = true;
   }
-  if (kind === 'blocked') profileBadge(who, avatar);
+  if (kind === 'blocked') profileKit(who, avatar, banner);
   else {
-    badgeFor = null;
-    $('pfp').hidden = true;
+    kitFor = null;
+    $('kit').hidden = true;
   }
   if (kind === 'blocked' && shown !== kind) confetti();
   shown = kind;
@@ -367,7 +379,7 @@ async function update(action) {
     filterWall();
     if (handle) {
       const kind = me.blocked === true ? 'blocked' : me.blocked === false ? 'free' : 'unknown';
-      showResult(kind, '@' + handle, me.card, me.avatar);
+      showResult(kind, '@' + handle, me.card, me.avatar, me.banner);
       const blocked = kind === 'blocked';
       $('remove').hidden = !me.onWall;
       $('add').hidden = !blocked || !!me.onWall;

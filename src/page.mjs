@@ -75,10 +75,13 @@ ${ready ? '' : '<small>sign-in is awaiting setup</small>'}
 <textarea id="quote-text" aria-label="Result to copy" rows="3" readonly></textarea>
 </div>
 </div>
-<div id="pfp" hidden>
+<div id="kit" hidden>
+<div class="profile">
+<canvas id="banner-art" width="1500" height="500" role="img" aria-label="Your banner crossed by red tape reading Blocked by @theo"></canvas>
 <canvas id="pfp-art" width="800" height="800" role="img" aria-label="Your profile picture with a red band reading Blocked by @theo"></canvas>
-<div><a id="pfp-save" download>Download profile picture ↓</a>
-<small>Made in your browser. Your photo isn’t uploaded.</small></div>
+</div>
+<div class="actions"><a id="pfp-save" download>Profile picture ↓</a><a id="banner-save" download>Banner ↓</a></div>
+<small>Made in your browser. Your photos aren’t uploaded.</small>
 </div>
 <div class="ctl">
 <button id="add" hidden>Add me back to the wall →</button>

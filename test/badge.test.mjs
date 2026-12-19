@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { arcLayout } from '../public/badge.js';
-import { portraitURL } from '../public/wall.js';
+import { bannerURL, portraitURL } from '../public/wall.js';
 
 test('badge text is centred on the bottom of the circle and reads left to right', () => {
   const r = 344;
@@ -28,4 +28,14 @@ test('the badge uses the 400px photo and only from X’s image host', () => {
   assert.equal(portraitURL(base + '.jpg'), base + '.jpg');
   assert.equal(portraitURL('https://example.org/profile_images/123/photo_normal.jpg'), null);
   assert.equal(portraitURL(null), null);
+});
+
+test('the banner uses the 1500 × 500 header photo and only from X’s image host', () => {
+  const base = 'https://pbs.twimg.com/profile_banners/123/1690213128';
+  assert.equal(bannerURL(base), base + '/1500x500');
+  assert.equal(bannerURL(base + '/600x200'), base + '/1500x500');
+  assert.equal(bannerURL(base + '/1500x500'), base + '/1500x500');
+  assert.equal(bannerURL('https://pbs.twimg.com/profile_images/123/photo.jpg'), null);
+  assert.equal(bannerURL(base + '/../x'), null);
+  assert.equal(bannerURL(undefined), null);
 });

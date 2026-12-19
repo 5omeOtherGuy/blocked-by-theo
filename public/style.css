@@ -426,7 +426,8 @@ button.link:hover:not(:disabled) {
 .primary,
 #quote,
 #save,
-#pfp-save {
+#pfp-save,
+#banner-save {
   display: inline-block;
   text-decoration: none;
   font-weight: 800;
@@ -442,34 +443,51 @@ button.link:hover:not(:disabled) {
 }
 #quote,
 #save,
-#pfp-save {
+#pfp-save,
+#banner-save {
   box-shadow: inset 0 0 0 2px var(--ink);
 }
 #quote:hover,
 #save:hover,
-#pfp-save:hover {
+#pfp-save:hover,
+#banner-save:hover {
   background: var(--ink);
   color: var(--paper);
 }
 #sharing small {
   line-height: 1.4;
 }
-#pfp {
-  display: flex;
-  align-items: center;
-  gap: 22px;
-  margin-top: 30px;
+/* The downloads are shown the way X lays them out: the picture overlaps the banner's lower left. */
+#kit {
+  width: min(100%, 460px);
+  margin-top: 36px;
+}
+.profile {
+  position: relative;
+  padding-bottom: 12.5%;
+}
+#banner-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  box-shadow: 0 0 0 var(--mortar) var(--ink);
 }
 #pfp-art {
-  flex: none;
-  width: 112px;
-  height: 112px;
+  position: absolute;
+  left: 4%;
+  bottom: 0;
+  width: 25%;
+  height: auto;
   border-radius: 50%;
-  box-shadow: 0 0 0 var(--mortar) var(--ink);
-  transform: rotate(-4deg);
+  box-shadow:
+    0 0 0 5px var(--paper),
+    0 0 0 8px var(--ink);
   animation: stamp 0.5s 0.6s cubic-bezier(0.2, 1.6, 0.4, 1) both;
 }
-#pfp small {
+#kit .actions {
+  margin-top: 18px;
+}
+#kit small {
   margin-top: 10px;
 }
 #quote-help {
@@ -1144,7 +1162,8 @@ footer a:is(:hover, :focus-visible) {
   .primary,
   #quote,
   #save,
-  #pfp-save {
+  #pfp-save,
+  #banner-save {
     font-size: 14px;
     padding: 12px 14px;
   }

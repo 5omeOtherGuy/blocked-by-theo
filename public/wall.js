@@ -17,6 +17,14 @@ export function avatarURL(value) {
   return value.replace(/_normal\./, '_bigger.');
 }
 
+// X serves header photos at /profile_banners/<account>/<version>, with an optional size. The banner
+// download uses the full 1500 × 500 size.
+export function bannerURL(value) {
+  if (typeof value !== 'string' || value.length > 512) return null;
+  const match = /^(https:\/\/pbs\.twimg\.com\/profile_banners\/\d+\/\d+)(?:\/\w+)?$/.exec(value);
+  return match ? match[1] + '/1500x500' : null;
+}
+
 // The badge download uses the largest square X serves for a profile picture.
 export function portraitURL(value) {
   return avatarURL(value)?.replace(/_bigger\./, '_400x400.') ?? null;

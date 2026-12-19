@@ -31,10 +31,13 @@ test('the empty slot offers sign-in and stays out of the member list', () => {
   assert.equal(page(origin, false, entries).match(/<button disabled>/g).length, 2);
 });
 
-test('the profile picture download waits for a blocked result', () => {
+test('the profile picture and banner downloads wait for a blocked result', () => {
   const home = page(origin, true, entries);
-  assert.match(home, /<div id="pfp" hidden>\s*<canvas id="pfp-art" width="800" height="800"/);
-  assert.match(home, /<a id="pfp-save" download>/);
+  const kit = home.match(/<div id="kit" hidden>[\s\S]+?<\/small>/)?.[0];
+  assert.ok(kit);
+  assert.match(kit, /<canvas id="banner-art" width="1500" height="500"/);
+  assert.match(kit, /<canvas id="pfp-art" width="800" height="800"/);
+  assert.match(kit, /<a id="pfp-save" download>[\s\S]+<a id="banner-save" download>/);
 });
 
 test('the wall summary shows at most five valid members, newest first', () => {

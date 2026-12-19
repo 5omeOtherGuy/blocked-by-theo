@@ -11,7 +11,7 @@ Follow the [local setup](README.md#run-locally) first. Most changes can be devel
 | `src/page.mjs`, `public/app.js`, `public/style.css` | Initial HTML, live updates, search and result screens |
 | `public/wall.js` | Shared handle and avatar validation, timestamps, wall rows and the newest-member summary |
 | `src/cards.mjs`, `public/share.js` | Signed result URLs, PNG rendering and X drafts |
-| `public/badge.js` | The profile picture with the badge, drawn in the browser |
+| `public/badge.js` | The profile picture and banner downloads, drawn in the browser |
 | `migrations/` | D1 schema in application order |
 | `test/` | Node tests with in-memory SQLite and simulated X responses |
 
