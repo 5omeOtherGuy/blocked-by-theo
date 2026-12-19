@@ -23,7 +23,7 @@ ${socialTags({
   title,
   description,
   image: origin + '/og.png',
-  alt: 'Blocked by @theo? A red prohibition sign over Theo’s portrait.',
+  alt: 'Blocked by @theo? A red prohibition sign over a silhouette, beside Theo’s portrait.',
 })}
 ${pageAssets}
 <script type="module" src="/app.js?v=bricks1"></script>

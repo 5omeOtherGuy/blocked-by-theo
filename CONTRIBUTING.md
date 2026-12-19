@@ -24,7 +24,9 @@ Follow the [local setup](README.md#run-locally) first. Most changes can be devel
 
 ## Updating the artwork
 
-The generated images are checked in so a normal build needs no Python setup. The optional scripts use Pillow and the macOS Helvetica Neue and Menlo fonts. Run them from the repository root on macOS with [uv](https://docs.astral.sh/uv/).
+The generated images are checked in so a normal build needs no Python setup. The optional scripts use Pillow and the bundled Archivo font. Run them from the repository root with [uv](https://docs.astral.sh/uv/).
+
+The visitor is the one who gets blocked, so the prohibition sign goes over the silhouette and never over Theo’s portrait. `scripts/artwork.py` draws both for all three scripts.
 
 ```sh
 uv run --with pillow python scripts/social-card.py
@@ -32,6 +34,6 @@ uv run --with pillow python scripts/result-cards.py
 uv run --with pillow python scripts/favicon.py
 ```
 
-The first script writes `public/og.png`. The second writes both result templates and the handle glyphs. Keep the glyph layout in sync with `src/cards.mjs` and inspect the two sample cards after rebuilding.
+The first script writes `public/og.png`. The second writes both result templates, and the handle glyphs when macOS Menlo is available. Elsewhere it keeps the checked-in `public/handles.png`. Keep the glyph layout in sync with `src/cards.mjs` and inspect the two sample cards after rebuilding.
 
-The favicon script builds seven sizes of `public/favicon.ico` from `public/theo.jpg`. When updating the icon, change its version in `src/head.mjs` so browsers refresh cached copies.
+The favicon script builds seven sizes of `public/favicon.ico` from the crossed-out silhouette. When updating the icon, change its version in `src/head.mjs` so browsers refresh cached copies.
