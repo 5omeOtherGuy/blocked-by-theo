@@ -46,4 +46,4 @@ The Worker reuses a clear result for ten minutes. The wall only includes people 
 
 ## License
 
-The code is available under the [MIT License](LICENSE). Third-party portraits, trademarks and other third-party material remain subject to their respective owners’ rights.
+The code is available under the [MIT License](LICENSE). The bundled Archivo typeface is under the [SIL Open Font License](public/fonts/OFL.txt). Third-party portraits, trademarks and other third-party material remain subject to their respective owners’ rights.

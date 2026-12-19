@@ -9,7 +9,7 @@ Follow the [local setup](README.md#run-locally) first. Most changes can be devel
 | `src/worker.mjs` | HTTP routes, OAuth state, sessions, wall membership and scheduled cleanup |
 | `src/x.mjs` | X API requests, global sign-in budget and timeline interpretation |
 | `src/page.mjs`, `public/app.js`, `public/style.css` | Initial HTML, live updates, search and result screens |
-| `public/wall.js` | Shared handle and avatar validation, timestamps and wall rows |
+| `public/wall.js` | Shared handle and avatar validation, timestamps, wall rows and the newest-member summary |
 | `src/cards.mjs`, `public/share.js` | Signed result URLs, PNG rendering and X drafts |
 | `migrations/` | D1 schema in application order |
 | `test/` | Node tests with in-memory SQLite and simulated X responses |
@@ -17,7 +17,7 @@ Follow the [local setup](README.md#run-locally) first. Most changes can be devel
 ## Before submitting
 
 1. Add tests for changed behavior. Run `npm test` for a fast local check. For schema changes, add a new numbered SQL file and leave existing migrations intact. The tests load all migrations in filename order.
-2. For UI changes, check narrow and wide screens, both preview links and reduced motion. For wall changes, try searching while scrolled away from the top.
+2. For UI changes, check narrow and wide screens, both preview links and reduced motion. For wall changes, try searching while scrolled away from the top. The content security policy allows images from this site and X only, so add artwork as files in `public/`.
 3. Run `npm run format` to format the JavaScript and CSS, then `npm run check` to run the same checks as CI.
 4. Describe the change and how you tested it. Use fictional handles in fixtures. Leave out credentials, cookies, callback URLs with query strings, private diagnostic links and production data.
 
